@@ -1,0 +1,35 @@
+Observations:
+Model configuration:
+The baseline DQN architecture was extended to two hidden layers with 256 neurons each, while keeping all other hyperparameters identical to Part A (learning rate, replay memory size, epsilon schedule, environment, and training duration of 500 episodes).
+
+Learning behavior:
+
+During the early training phase (episodes 1–80), the agent exhibited very slow improvement, with the average score remaining close to zero.
+
+This behavior aligns with the high exploration phase, as epsilon decayed gradually from 1.0 to 0.01 over the first 80 episodes.
+
+After epsilon reached its minimum value, performance began to increase steadily, indicating effective exploitation of learned policies.
+
+Performance progression:
+
+The first noticeable performance improvements appeared after approximately episode 120, where the agent started consistently achieving higher scores.
+
+Significant performance gains were observed between episodes 150 and 300, with frequent high-scoring episodes (scores exceeding 30 and occasionally above 50).
+
+The average score over the last 100 episodes stabilized around 26–27, indicating convergence to a stable policy.
+
+Stability and variance:
+
+Compared to the single-hidden-layer baseline (Part A), this configuration showed reduced variance in later episodes.
+
+While occasional low-score episodes still occurred, the agent generally recovered quickly, suggesting improved policy robustness.
+
+High-score spikes (e.g., scores above 70 and 80) occurred more frequently than in the baseline model, indicating better representation capacity.
+
+Comparison to baseline (Part A):
+
+The two-layer network demonstrated better long-term performance than the single-layer baseline, achieving higher average scores and more consistent high-score episodes.
+
+However, the deeper architecture did not significantly accelerate early learning, highlighting that increased network capacity alone does not overcome the exploration phase.
+
+Overall, the additional hidden layer improved the agent’s ability to model more complex state–action relationships once sufficient experience was collected.

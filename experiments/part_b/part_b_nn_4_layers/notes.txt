@@ -1,0 +1,37 @@
+Observations:
+1-Slower initial learning compared to simpler networks
+During the first ~200 episodes, the agent shows very limited improvement.
+The average score over the last 100 episodes remains below 1.0 for a long time, indicating that the deeper network struggles initially to learn useful action-value representations under high exploration and sparse rewards.
+
+2-Delayed but noticeable performance improvement
+Significant learning progress begins after approximately episode 350, where the average score over the last 100 episodes starts increasing steadily.
+This suggests that the deeper network eventually benefits from its larger representational capacity but requires substantially more training data.
+
+3-Lower final performance compared to baseline and 2-layer NN
+
+Final average score (last 100 episodes): ~18.3
+
+Best single-game score: 53
+
+This performance is noticeably lower than:
+
+Baseline (1 hidden layer) ≈ ~30+
+
+2-layer NN ≈ ~26–27
+
+Despite having higher model capacity, the 4-layer network does not outperform simpler architectures within the same 500-episode budget.
+
+4-Higher variance in later episodes
+After learning starts, the agent occasionally achieves high scores (up to 53), but this is not consistent.
+The learning curve shows unstable spikes, indicating less stable convergence compared to shallower networks.
+
+5-Over-parameterization effects
+The increased depth introduces:
+
+Harder credit assignment
+
+Slower propagation of reward signals
+
+Higher sensitivity to hyperparameters (learning rate, batch size)
+
+With unchanged hyperparameters, the deeper network appears under-trained rather than inherently superior.

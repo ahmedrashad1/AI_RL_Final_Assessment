@@ -1,0 +1,56 @@
+Observations:
+1. Learning Stability
+
+Training was completely unstable, similar to the 4-layer network.
+
+The agent never achieved consistent improvement across any section of the 500 episodes.
+
+Almost all episodes ended with score = 0, indicating failure to learn even basic survival.
+
+2. Food Collection Performance
+
+Best score = 1, and it happened only very rarely.
+
+The agent never learned a reliable strategy to reach food or avoid the wall.
+
+3. Effect of the Wall
+
+The static wall greatly increases early-episode deaths, especially when exploration is high.
+
+The agent frequently collides immediately after the first or second movement.
+
+Deeper networks did not help the agent overcome the environmental complexity.
+
+4. Network Depth Analysis
+
+Going deeper from 4 layers → 6 layers did not improve learning.
+
+The network seems to overfit noise early and fails to generalize.
+
+With very sparse rewards and high collision probability, a deeper NN:
+
+needs far more episodes to converge
+
+is harder to train
+
+produces vanishing gradients in small environments
+
+5. Epsilon Decay Interaction
+
+Epsilon decayed fully by episode 80, but:
+
+The agent had not discovered useful behavior during the exploration phase.
+
+After epsilon reaches 0.01, the agent is mostly exploiting a bad early policy, meaning:
+
+It repeatedly chooses actions that lead to instant death.
+
+It stops exploring meaningful behavior.
+
+6. Replay Memory Impact
+
+Replay memory size was the same (100k), but:
+
+It stores mostly negative experiences (wall collisions), overwhelming positive samples.
+
+Deep networks become biased toward "bad states" because they dominate the replay dataset.

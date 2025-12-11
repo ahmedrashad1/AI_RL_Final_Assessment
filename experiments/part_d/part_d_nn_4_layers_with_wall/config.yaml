@@ -1,0 +1,29 @@
+agent:
+  gamma: 0.9
+env:
+  has_wall: true
+  height: 480
+  width: 640
+epsilon:
+  decay_games: 80
+  min: 0.01
+  start: 1.0
+experiment:
+  description: Part D 4 hidden layers NN (256,256,128,128) with wall
+  group: part_d
+  id: part_d_nn_4_layers_with_wall
+memory:
+  batch_size: 1000
+  size: 100000
+network:
+  hidden_layers:
+  - 256
+  - 256
+  - 128
+  - 128
+  input_size: 11
+  learning_rate: 0.001
+  output_size: 3
+training:
+  num_episodes: 500
+  seed: 0

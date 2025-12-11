@@ -1,0 +1,29 @@
+Observations:
+1-Early Training Behaviour (Episodes 1–80)
+During the initial training phase, exploration dominated agent behaviour due to a high ε value that decayed linearly over the first 80 episodes.
+As expected, performance was unstable and highly variable, with most episodes achieving very low scores (often 0 or 1).
+This phase reflects random exploration of the environment, during which the agent frequently collided with walls or its own body before learning meaningful navigation strategies.
+
+2-Transition from Exploration to Exploitation (≈ Episodes 80–120)
+Once ε reached its minimum value (ε = 0.01), the agent’s behaviour shifted predominantly toward exploitation of learned Q-values.
+At this stage, a noticeable improvement in performance occurred, with occasional higher-scoring episodes (e.g., scores above 10).
+The average score over the last 100 episodes began to increase steadily, indicating that the agent had started to form a consistent policy for seeking food and avoiding collisions.
+
+3-Learning Stability and Performance Growth (Episodes 120–300)
+From approximately episode 120 onward, training became significantly more stable.
+The rolling average score (last 100 episodes) increased consistently from below 5 to above 25, demonstrating effective learning and policy refinement.
+While individual episode scores still exhibited variance, the overall trend showed clear improvement, suggesting that the replay memory and neural network were sufficient to capture key patterns in the environment.
+
+4-Late Training Behaviour and Convergence (Episodes 300–500)
+In the later stages of training, the agent demonstrated stable performance with an average score around 30–31 over the final 100 episodes.
+Occasional high-scoring episodes (e.g., scores above 60) indicate that the agent learned long-term survival and efficient food collection strategies.
+Minor fluctuations in performance persisted, which is expected due to the stochastic nature of the environment and the use of ε-greedy exploration with a non-zero minimum ε.
+
+5-Exploration Strategy Assessment
+The linear ε-decay strategy successfully balanced exploration and exploitation.
+Initial high exploration allowed broad state-space coverage, while the gradual decay enabled convergence toward a stable policy.
+Maintaining a small non-zero ε (0.01) helped prevent complete policy stagnation and reduced the risk of catastrophic forgetting.
+
+6-Baseline Suitability for Further Experiments
+The baseline configuration demonstrates reliable learning and stable convergence, making it an appropriate reference point for subsequent experiments.
+This baseline provides a consistent foundation for comparing the effects of deeper neural networks (Part B), varied replay memory sizes (Part C), and increased environment complexity via static obstacles (Part D).

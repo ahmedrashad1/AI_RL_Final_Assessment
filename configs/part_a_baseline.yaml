@@ -1,0 +1,33 @@
+
+
+experiment:
+  id: part_a_baseline
+  group: part_a
+  description: "Baseline Snake DQN – 1 hidden layer, default memory."
+
+training:
+  num_episodes: 500
+  seed: 0
+
+agent:
+  gamma: 0.9
+
+epsilon:
+  start: 1.0      
+  min: 0.01       
+  decay_games: 80 
+
+network:
+  input_size: 11
+  hidden_layers: [256] 
+  output_size: 3
+  learning_rate: 0.001
+
+memory:
+  size: 100000
+  batch_size: 1000
+
+env:
+  width: 640
+  height: 480
+  has_wall: false

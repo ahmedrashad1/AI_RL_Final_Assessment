@@ -1,0 +1,62 @@
+Observations:
+1. Very slow learning in the early phase (Episodes 1–120)
+
+The agent struggled heavily at the start due to:
+
+Complex environment (static wall obstructing paths).
+
+Very small replay buffer (10k) reducing diversity of experiences.
+
+Scores were almost all 0–1 for the first ~80 episodes.
+
+Average score remained <1.5 until around episode 120.
+
+2. Exploration phase lasted longer because environment is harder
+
+Even as epsilon decayed, random actions often hit:
+
+The wall
+
+Boundaries
+
+Itself
+
+This created more negative rewards early, making useful learning signals sparse.
+
+3. Learning “kicks in” after ~120 episodes
+
+Around episodes 120–130, scores begin rising to 10–20+.
+
+This corresponds to:
+
+Epsilon reaching its minimum (0.01).
+
+Replay buffer accumulating enough “good” experiences.
+
+4. Mid-phase performance improves but remains unstable
+
+From episodes 150–300:
+
+The agent consistently gets 15–40.
+
+The moving average stabilizes around ~17–26.
+
+Occasional high scores emerge (40+), showing learned strategies, but:
+
+Instability remains due to environment complexity + small buffer.
+
+5. Late-phase stable learning with high outliers
+
+After episode 300:
+
+Scores fluctuate between 20–45 mostly.
+
+Frequent peaks at:
+
+50+
+
+58
+
+60 (best)
+
+Shows that the agent did learn wall avoidance, but still struggles sometimes.

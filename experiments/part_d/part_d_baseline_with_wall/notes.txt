@@ -1,0 +1,53 @@
+Observations:
+1️- Training Behavior Overview
+Very weak performance early (episodes 1–150)
+
+Scores were almost always 0–2.
+
+The wall introduces a new failure mode: the snake frequently hits the wall before learning safe navigation paths.
+
+Epsilon is still high early → the agent takes random actions, causing many collisions with:
+
+the wall,
+
+boundaries,
+
+itself.
+
+Slow but noticeable learning after ε becomes 0.01 (~episode 80).
+
+Once exploration stops, the agent starts improving gradually.
+
+Scores begin rising to 10–20 range.
+
+2️- Mid-Training Stability (Episodes 150–300)
+
+Average reward increases steadily.
+
+The agent shows understanding of:
+
+avoiding the wall,
+
+longer survival,
+
+collecting food more consistently.
+
+Still, performance fluctuates heavily due to:
+
+suboptimal policy,
+
+narrow map constraints with the wall.
+
+3️- Late-Training Phase (Episodes 300–500)
+
+This is where the model makes visible progress:
+
+Average score reaches ~27 during the last 100 episodes.
+
+Many episodes end with 30–50+ points, showing the agent can:
+
+navigate around the central wall confidently,
+
+survive longer,
+
+maintain stable loops for extended periods.

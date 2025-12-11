@@ -1,0 +1,42 @@
+Observations:
+1. Early Training (Episodes 1–150): Extremely Low Performance
+
+The first ~150 episodes behave similarly to the baseline-with-wall:
+
+Many zero scores.
+
+The agent struggles heavily with survival.
+
+The wall increases early-game collisions before the policy stabilizes.
+
+Adding a second hidden layer did NOT improve early learning, confirming:
+
+Deeper models do not help when exploration dominates (high epsilon phase).
+
+2. Mid Training (Episodes 150–300): Slow learning, lower stability
+
+The model begins to show:
+
+Occasional moderate scores (10–20).
+
+Irregular spikes (25–50).
+
+Compared to baseline:
+
+Much more unstable results.
+
+The network struggles to generalize wall-avoidance rules.
+
+Large jumps in score followed by drops show less consistent policy learning.
+
+3. Later Training (Episodes 300–500): Still weaker than baseline-with-wall
+
+Although performance improves:
+
+Average stabilizes at only 19.6 (baseline was 27.18).
+
+Best score reaches 61, lower than baseline’s 65.
+
+The deeper model does not outperform the simpler one:
+
+The wall forces the agent to adopt a more precise movement policy, and a larger network overfits to local movement patterns instead of learning global navigation.

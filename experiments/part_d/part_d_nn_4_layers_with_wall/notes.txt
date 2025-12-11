@@ -1,0 +1,52 @@
+Observations:
+1. Training collapsed completely after environment difficulty increased
+
+Once the static wall was introduced, the 4-layer network failed to learn any meaningful policy.
+
+Out of 500 episodes, the agent achieved only 4 total rewards (score = 1 four times).
+
+The remaining 496 episodes scored 0.
+
+2. No improvement trend over time
+
+The average score across the last 100 episodes = 0.0, meaning:
+
+The agent learned nothing.
+
+Performance did NOT improve even after epsilon reached the minimum value (0.01).
+
+The network behaved almost like random play.
+
+3. Deep architecture suffered more than the baseline
+
+Compared to the Part D baseline (which at least had some scattered learning), this experiment shows:
+
+Deep models require more stable environments, or more training time.
+
+Adding walls increases early failures, which deep networks cannot interpret without large replay buffers AND many more episodes.
+
+A deeper model overfits noise in early failing trajectories, preventing stable Q-value learning.
+
+4. The wall makes exploration harder
+
+The wall splits the map, which:
+
+Creates more dead zones.
+
+Makes random exploration extremely dangerous.
+
+The snake dies early before collecting enough transitions for learning.
+
+Deep models rely heavily on diverse replay memory, which did NOT happen here because:
+
+Most stored transitions were death sequences.
+
+Almost no positive reward transitions exist to bootstrap learning.
+
+5. Epsilon decay finished early, but agent never stabilized
+
+After episode 80, ε = 0.01 (almost greedy).
+
+But since the Q-network had NOT learned any useful value estimates yet, greedy actions were meaningless.
+
+The agent simply repeated untrained policies → kept dying immediately.

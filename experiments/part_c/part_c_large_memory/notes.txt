@@ -1,0 +1,34 @@
+Observations:
+1-Learning speed is slower compared to smaller memory
+
+During the early and mid-training phase, the agent improves more gradually than the small (10k) memory configuration.
+
+The average score in the first 100 episodes increases steadily but at a slower rate.
+
+2-Lower final performance than small replay buffer
+
+Final average score (last 100 episodes): ~24.36, which is lower than the small replay buffer experiment (~27.6).
+
+Best score: 66, similar to small memory (67), but this peak occurs less consistently.
+
+3-Smoother but less adaptive learning
+
+A very large replay buffer includes many outdated transitions collected during early random exploration.
+
+These older experiences reduce the agent’s ability to adapt quickly to its current policy.
+
+Training becomes more stable but slightly less responsive.
+
+4-Reduced overfitting, but higher inertia
+
+The large buffer prevents overfitting to recent trajectories.
+
+However, it introduces inertia: the agent keeps replaying less relevant states from earlier stages of training.
+
+5-Higher computational and memory cost
+
+Larger memory requires more RAM.
+
+Sampling from a very large buffer does not provide proportional performance gains in this environment.
+
+Comparison with Small Replay Memory (10k)

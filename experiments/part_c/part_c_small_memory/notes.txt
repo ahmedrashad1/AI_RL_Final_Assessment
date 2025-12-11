@@ -1,0 +1,24 @@
+Observations:
+1-Faster Convergence
+
+The agent reached meaningful scores earlier compared to larger replay buffers.
+
+Because the buffer is small, new experiences replace older ones quickly, keeping the training data highly relevant to the current policy.
+
+2-Strong Final Performance
+
+Despite the smaller memory, the agent achieved one of the highest average scores observed so far.
+
+This indicates that for the Snake environment, recent experiences are more valuable than very old ones.
+
+3-Higher Variance but Better Adaptation
+
+The score curve shows some variability due to limited memory diversity.
+
+However, this variability did not hurt final performance and may have helped avoid overfitting to outdated behaviors.
+
+4-Efficient Use of Samples
+
+Small replay memory forces the agent to continuously train on fresh transitions, improving responsiveness to policy changes.
+
+This is particularly effective in relatively simple environments such as Snake.

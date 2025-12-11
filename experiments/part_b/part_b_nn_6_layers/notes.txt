@@ -1,0 +1,55 @@
+Observations:
+Observations
+1. Failure to Learn Effective Policy
+
+The 6-layer neural network fails to learn a meaningful policy within 500 episodes.
+
+Final average score (last 100 episodes): 0.13
+
+Best score achieved: 2
+
+Scores remain near zero throughout training
+
+This indicates that the agent never learns to reliably collect food or survive beyond trivial behavior.
+
+2. No Observable Learning Curve
+
+Unlike the baseline, 2-layer, and even the 4-layer models:
+
+The average score remains flat and near zero
+
+No sustained upward trend is visible at any training phase
+
+Occasional single-point score increases appear random rather than learned behavior
+
+The epsilon reduction has no practical effect on performance because the learned Q-values remain ineffective.
+
+3. Severe Optimization Difficulty
+
+The deep architecture introduces major training challenges:
+
+Vanishing or weak gradient propagation across many layers
+
+Sparse reward signal cannot propagate effectively through the network
+
+High model capacity but insufficient informative feedback from the environment
+
+Despite having more representational power, the network cannot exploit it under the current training setup.
+
+4. Over-Parameterization for the Task
+
+The Snake environment has:
+
+Low-dimensional input (11 features)
+
+Simple dynamics
+
+Sparse reward structure
+
+A 6-layer deep fully connected network is unnecessarily complex for this setting, leading to:
+
+Inefficient learning
+
+Poor generalization
+
+Slower convergence than simpler models

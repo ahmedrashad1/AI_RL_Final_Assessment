@@ -1,0 +1,47 @@
+Observations:
+1. Early training is significantly slower
+
+As expected, the first ~120 episodes show very low scores (mostly 0–2).
+
+Because the agent stores many transitions but samples only 1000 each time, large memory delays the benefit of good experiences.
+
+This makes early learning slower than small memory and slower than baseline.
+
+2. Once exploration ends (ε = 0.01), learning accelerates
+
+After episode ~140, performance begins to improve steadily.
+
+The agent starts achieving scores 10–30 regularly.
+
+This shows that large memory becomes useful after enough high-quality experiences are stored.
+
+3. Best score is higher than small memory
+
+Best score = 68, compared to 60 in small memory.
+
+This shows that large memory supports better long-term generalization.
+
+The agent learns more stable wall-avoidance and food-seeking patterns.
+
+4. Final moving average is slightly lower than small memory
+
+Large memory final avg last 100 = 24.01
+
+Small memory final avg last 100 = 25.52
+
+
+
+Large replay buffers sometimes retain old (bad) experiences longer.
+
+This increases variance and slows adaptation to optimal strategies.
+
+This is a known DQN phenomenon:
+“Large replay > good for stability, worse for rapid adaptation.”
+
+5. Learning curve is more stable than small-memory
+
+Small memory had more sharp spikes due to unstable samples.
+
+Large memory has a smoother training curve, especially after episode 200.
+
+This shows that large replay buffers help stabilize Q-value updates.
